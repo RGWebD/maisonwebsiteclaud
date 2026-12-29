@@ -22,34 +22,23 @@ const head=()=>{const y=scrollY,past=y>(headGate?headGate.offsetTop+headGate.off
   if(Math.abs(y-lastY)>6){top_.classList.toggle('away',y>lastY&&y>160);lastY=y}};
 top_.addEventListener('focusin',()=>top_.classList.remove('away'));
 
-/* the walk through the glass. Every photo is pinned to the same point: the fountain */
-const walk=$('.walk');let W=innerWidth,H=innerHeight,cur=0,mx=0,my=0,tx=0,ty=0;
+/* the walk through the glass: an arched window opens in the house and grows until you are standing in the garden */
+const walk=$('.walk');
 if(walk&&!calm)(()=>{
-  const stage=$('.stage'),[g,a,r]=['.g','.aisle','.room'].map(s=>$(s+' img')),aisle=$('.aisle'),one=$('.say.one'),two=$('.say.two'),sa=$('.shade.a'),sb=$('.shade.b');
-  const cover=(ax,ay,fx,fy)=>Math.max(fx/ax,(W-fx)/(1600-ax),fy/ay,(H-fy)/(1067-ay))*1.035;
-  const put=(el,ax,ay,fx,fy,s)=>el.style.transform=`translate3d(${fx-ax*s}px,${fy-ay*s}px,0) scale(${s})`;
-  const draw=t=>{
-    const tall=H>W,f0=[W*(tall?.5:.52),H*(tall?.637:.63)],f1=[W*(tall?.36:.3),H*(tall?.36:.44)],p=span(t,.02,.72);
-    const fx=f0[0]+(f1[0]-f0[0])*p,fy=f0[1]+(f1[1]-f0[1])*p,s0=cover(825,680,...f0),sF=cover(397,476,...f1);
-    const gs=s0*Math.pow(sF*2.17/s0,p),out=clamp((t-.6)/.4),k=Math.max(gs/2.17,cover(397,476,fx,fy))*(1+.07*out);
-    put(g,825,680,fx+mx*5,fy+my*3,gs*1.01);
-    put(a,397,476,fx+mx*4,fy+my*2,k);
-    const q=clamp((t-.02)/.6),rs=s0*Math.pow(11,ease(q)*.55+q*.45);
-    put(r,825,680,fx-mx*9,fy-my*6+H*1.15*Math.pow(q,1.7),rs);
-    r.parentNode.style.visibility=q>=1?'hidden':'visible';
-    aisle.style.opacity=span(t,.44,.6);
-    const o=1-span(t,.03,.15);one.style.opacity=o;one.style.visibility=o<.02?'hidden':'visible';one.style.transform=`translateY(${-(1-o)*70}px)`;
-    const w=span(t,.68,.8);two.style.opacity=w;two.style.visibility=w<.02?'hidden':'visible';two.style.transform=`translateY(${(1-w)*60}px)`;
-    sa.style.opacity=.25+.75*o;sb.style.opacity=w};
+  const stage=$('.stage'),glass=$('.glass'),gi=$('.glass img'),rim=$('.rim'),one=$('.say.one'),two=$('.say.two'),sb=$('.shade.b');let W,H,cur=0,live=false,raf=0,ready=false;gi.decode().catch(()=>{}).then(()=>{ready=true;draw(cur)});
+  const draw=t=>{const p=span(t,.12,.74),tall=H>W,cx=W*.5,w0=tall?W*.5:H*.46,h0=tall?H*.34:H*.62,w=w0+(W-w0)*p,h=(h0+(H-h0)*p)*ease(clamp((t-.07)/.16)),x=cx-w/2,r=(w/2)*(1-span(t,.4,.76)),y=H-h;
+    const on=ready&&t>.075;glass.style.visibility=rim.style.visibility=on?'visible':'hidden';
+    glass.style.clipPath=`inset(${y}px ${W-x-w}px 0 ${x}px round ${r}px ${r}px 0 0)`;
+    rim.style.cssText+=`;left:${x-3}px;top:${y-3}px;width:${w+6}px;height:${h+6}px;border-radius:${r+3}px ${r+3}px 0 0`;
+    gi.style.transform=`scale(${1.05-.05*p})`;
+    const o=1-span(t,.03,.14);one.style.opacity=o;one.style.visibility=o<.02?'hidden':'visible';one.style.transform=`translateY(${-(1-o)*50}px)`;
+    const q=span(t,.68,.82);two.style.opacity=q;two.style.visibility=q<.02?'hidden':'visible';two.style.transform=`translateY(${(1-q)*50}px)`;sb.style.opacity=q};
   const target=()=>clamp((scrollY-walk.offsetTop)/(walk.offsetHeight-H));
-  let live=false,raf=0;const loop=()=>{raf=0;const t=target();cur+=(t-cur)*.13;mx+=(tx-mx)*.06;my+=(ty-my)*.06;
-    const still=Math.abs(t-cur)<.0002&&Math.abs(tx-mx)<.003&&Math.abs(ty-my)<.003;if(still)cur=t;draw(cur);if(live&&!still)raf=requestAnimationFrame(loop)};
+  const loop=()=>{raf=0;const t=target();cur+=(t-cur)*.16;const still=Math.abs(t-cur)<.0004;if(still)cur=t;draw(cur);if(live&&!still)raf=requestAnimationFrame(loop)};
   const kick=()=>{if(live&&!raf)raf=requestAnimationFrame(loop)};
+  const fit=()=>{W=stage.clientWidth;H=stage.offsetHeight;draw(cur)};
   new IntersectionObserver(e=>{live=e[0].isIntersecting;kick()}).observe(walk);
-  addEventListener('scroll',kick,{passive:true});
-  if(matchMedia('(hover:hover)').matches)stage.addEventListener('pointermove',e=>{tx=e.clientX/W*2-1;ty=e.clientY/H*2-1;kick()});
-  const fit=()=>{const w=innerWidth,h=stage.offsetHeight;if(w!==W||Math.abs(h-H)>1){W=w;H=h}draw(cur)};
-  addEventListener('resize',fit);H=stage.offsetHeight;cur=target();draw(cur);
+  addEventListener('scroll',kick,{passive:true});addEventListener('resize',fit);fit();cur=target();draw(cur);
 })();
 
 /* reveal */
