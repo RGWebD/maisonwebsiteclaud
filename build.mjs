@@ -38,14 +38,14 @@ fs.writeFileSync(file,`<!doctype html>
 <meta name="theme-color" content="#17544a"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${BASE}img/share.jpg"><meta property="og:type" content="website">
 <link rel="icon" href="img/favicon.png"><link rel="preload" href="fonts/elsie-900.woff2" as="font" type="font/woff2" crossorigin>${pre}
 <script>(function(d){d.classList.add('js');${intro?`try{if(!location.hash&&!sessionStorage.maison&&!matchMedia('(prefers-reduced-motion:reduce)').matches){sessionStorage.maison=1;d.classList.add('intro')}}catch(e){}`:''}})(document.documentElement)</script>
-<link rel="stylesheet" href="site.css?v=2"><script type="application/ld+json">${JSON.stringify(schema||org)}</script></head><body>
+<link rel="stylesheet" href="site.css?v=3"><script type="application/ld+json">${JSON.stringify(schema||org)}</script></head><body>
 <a class="skip" href="#main">Skip to content</a>${intro}
 <header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="img/logo.webp" width="640" height="286" alt="Maison &amp; Jardin, home"></a><nav aria-label="Main">${nav.map(([u,t])=>`<a href="${u}"${u===file?' aria-current="page"':''}>${t}</a>`).join('')}</nav><a class="tel" href="${TEL}">${PH}</a><a class="btn" href="${askHref}">Check your date</a><button class="menu" type="button" aria-expanded="false" aria-controls="sheet"><i></i>Menu</button></div></header>
 <nav class="sheet" id="sheet" aria-label="Phone menu">${home?'':'<a href="index.html">Home</a>'}${nav.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')}<a href="${askHref}">Check your date</a><a class="p" href="${TEL}">Call ${PH}</a></nav>
 <main id="main">${h}</main>
 <footer class="foot"><div class="wrap g"><div class="stack"><img class="logo2" src="img/logo.webp" width="640" height="286" alt="Maison &amp; Jardin" loading="lazy"><p>A French-style house and garden for weddings, quinceañeras and company events. Since 1958.</p></div><div><h2>Occasions</h2><ul>${nav.slice(0,3).map(([u,t])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ul></div><div><h2>Find us</h2><ul><li><a href="visit.html">430 Wymore Rd<br>Altamonte Springs, FL 32714</a></li><li><a href="https://www.instagram.com/maisonjardinevents/">Instagram</a></li><li><a href="https://www.facebook.com/maisonandjardinevents">Facebook</a></li></ul></div><div><h2>Office</h2><p>Monday to Friday<br>10 am to 4 pm</p><a href="${TEL}">${PH}</a></div></div><p class="sign" aria-hidden="true">Maison &amp; Jardin</p></footer>
 <nav class="dock" aria-label="Quick contact"><a class="btn line" href="${TEL}">Call</a><a class="btn" href="${askHref}">Check your date</a></nav>
-<script src="site.js?v=2" defer></script></body></html>`)};
+<script src="site.js?v=3" defer></script></body></html>`)};
 const slats='<i style="--n:0"></i>'.repeat(9).replace(/--n:0/g,(()=>{let i=0;return()=>`--n:${i++}`})());
 const leaf=(c,t)=>`<div class="leaf ${c}"><div class="bank">${slats}</div><div class="rail"><b>${t}</b></div><div class="bank">${slats}</div></div>`;
 const intro=`<div class="opening" aria-hidden="true">${leaf('l','Maison')}${leaf('r','&amp; Jardin')}</div><button type="button" class="in-x">Skip intro</button>`;

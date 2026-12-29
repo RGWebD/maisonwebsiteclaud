@@ -43,9 +43,13 @@ if(walk&&!calm)(()=>{
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
-$$('.pic').forEach(p=>{const im=$('img',p),v=document.createElement('span');v.className='veil';v.setAttribute('aria-hidden','true');const r=p.getBoundingClientRect(),n=Math.max(1,Math.round(r.width/110)),m=Math.max(1,Math.round(r.height/110));
+/* photo wall: tiles flip on a computer; phones and tablets get one plain fade. Either way the photo is loaded and decoded first. */
+const oneFade=matchMedia('(max-width:760px),(hover:none)').matches;
+$$('.pic').forEach(p=>{const v=document.createElement('span');v.className='veil';v.setAttribute('aria-hidden','true');const r=p.getBoundingClientRect(),n=oneFade?1:Math.max(1,Math.round(r.width/110)),m=oneFade?1:Math.max(1,Math.round(r.height/110));if(oneFade)p.classList.add('fade');
   v.style.cssText=`--tx:${n};--ty:${m}`;for(let i=0;i<n*m;i++){const t=document.createElement('i');t.style.setProperty('--d',(i%n+(i/n|0))*85+Math.random()*90|0);v.append(t)}p.append(v)});
-$$('.see,.pic').forEach(e=>io.observe(e));
+$$('.see').forEach(e=>io.observe(e));
+const early=new IntersectionObserver(es=>es.forEach(async e=>{if(!e.isIntersecting)return;early.unobserve(e.target);const im=$('img',e.target);im.loading='eager';try{await im.decode()}catch{}io.observe(e.target)}),{rootMargin:'1400px 0px'});
+$$('.pic').forEach(e=>early.observe(e));
 
 /* photo viewer */
 const box=$('.box');if(box){const pics=$$('.pic'),im=$('img',box);let i=0;const show=n=>{i=(n+pics.length)%pics.length;const s=$('img',pics[i]);im.src=s.dataset.full;im.alt=s.alt};

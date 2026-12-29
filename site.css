@@ -139,10 +139,11 @@ button{cursor:pointer}
 .wall h2{color:var(--delft)}
 .mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(74px,8.6vw,132px);grid-auto-flow:dense;gap:12px;margin-top:clamp(40px,6vw,80px)}
 .pic{position:relative;border:0;padding:0;background:#f3ead9;overflow:hidden;grid-column:span var(--w);grid-row:span var(--h);perspective:1000px}
-.pic img{width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}.pic:hover img{scale:1.04}
+.pic img{width:100%;height:100%;object-fit:cover;transition:scale .7s cubic-bezier(.2,.7,.2,1)}@media(hover:hover){.pic:hover img{scale:1.04}}
 .veil{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--tx),1fr);grid-template-rows:repeat(var(--ty),1fr);pointer-events:none}
 .veil i{background:#f3ead9 url("img/tile.svg") 0 0/100% 100%;transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .1s .6s;transition-delay:calc(var(--d)*1ms),calc(var(--d)*1ms + 420ms);backface-visibility:hidden}
 .pic.in .veil i{transform:rotateY(180deg);opacity:0}
+.pic.fade{perspective:none}.pic.fade img{transition:none}.pic.fade .veil i{background-size:98px 98px;transition:opacity .6s ease-out;will-change:opacity}.pic.fade.in .veil i{transform:none;opacity:0}
 @media(max-width:760px){.mosaic{grid-template-columns:repeat(6,1fr);grid-auto-rows:15vw;gap:8px}.pic{grid-column:span var(--mw,3);grid-row:span var(--mh,3)}.wall{background-size:98px 98px}}
 .box{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:rgb(10 28 34/.96);overflow:hidden}
 .box[open]{display:grid;place-items:center}.box img{max-width:min(94vw,1200px);max-height:80dvh;width:auto}
